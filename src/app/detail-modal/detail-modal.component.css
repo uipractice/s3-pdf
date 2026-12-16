@@ -1,0 +1,292 @@
+/* Figma frame 4: 75% black backdrop, #f8f8f8 panel 1280 wide, 40/60 padding */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 178px 80px 80px;
+  background: rgba(0, 0, 0, 0.75);
+  animation: fade-in 0.25s ease both;
+}
+
+.backdrop.closing {
+  animation: fade-out 0.22s ease both;
+}
+
+.panel {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 60px 48px;
+  background: var(--surface-alt, #f8f8f8);
+  color: var(--ink, #181818);
+  text-align: left;
+  box-shadow: 0 22px 18px rgba(0, 0, 0, 0.04), 0 12px 10px rgba(0, 0, 0, 0.04);
+  animation: panel-in 0.45s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.closing .panel {
+  animation: panel-out 0.22s ease both;
+}
+
+.close-btn {
+  position: fixed;
+  top: 184px;
+  right: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.25s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: rotate(90deg);
+}
+
+.close-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--accent, #1f69ff);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.panel-subtitle {
+  margin: 12px 0 0;
+  color: var(--ink-70, rgba(24, 24, 24, 0.7));
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* 20px gap + 2 x 10px button padding = 40px between icons, as in Figma */
+  margin: 4px -10px 0 0;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink, #181818);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .action:hover {
+    background: rgba(24, 24, 24, 0.06);
+  }
+}
+
+.action:active {
+  transform: scale(0.9);
+}
+
+.action svg path {
+  fill: none;
+  transition: fill 0.2s ease;
+}
+
+.action.on {
+  color: var(--accent, #1f69ff);
+}
+
+.action.on svg path {
+  fill: currentColor;
+}
+
+/* ---------- Banner ---------- */
+.detail-banner {
+  aspect-ratio: 1160 / 300;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d9d9d9;
+}
+
+.detail-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: banner-in 0.9s var(--ease-out, ease) both;
+}
+
+/* ---------- Content blocks ---------- */
+.block {
+  padding-top: 40px;
+  animation: block-in 0.5s var(--ease-out, ease) both;
+  animation-delay: calc(150ms + var(--d, 0) * 70ms);
+}
+
+.block h3 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.block p {
+  margin: 0;
+  max-width: 1140px;
+  color: var(--ink-70, rgba(24, 24, 24, 0.7));
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  z-index: 3;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: var(--ink, #181818);
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(32px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes panel-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(16px) scale(0.99); }
+}
+
+@keyframes banner-in {
+  from { transform: scale(1.06); }
+  to { transform: none; }
+}
+
+@keyframes block-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .backdrop {
+    padding: 88px 24px 40px;
+  }
+  /* The panel can scroll under the button here, so give it its own dark background */
+  .close-btn {
+    top: 28px;
+    right: 16px;
+    border-radius: 50%;
+    background: rgba(24, 24, 24, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .close-btn:hover {
+    background: rgba(24, 24, 24, 0.9);
+  }
+}
+
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 72px 0 0;
+  }
+  .close-btn {
+    top: 14px;
+    right: 12px;
+  }
+  .panel {
+    min-height: 100%;
+    padding: 28px 20px 40px;
+  }
+  .panel-head {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .actions {
+    margin: 0 0 0 -10px;
+  }
+  .panel-title,
+  .block h3 {
+    font-size: 20px;
+  }
+  .detail-banner {
+    aspect-ratio: 16 / 9;
+  }
+  .block {
+    padding-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .panel,
+  .detail-banner img,
+  .block {
+    animation: none !important;
+  }
+  .close-btn:hover {
+    transform: none;
+  }
+}

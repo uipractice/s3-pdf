@@ -1,0 +1,76 @@
+<div class="backdrop" [class.closing]="closing" (click)="onBackdropClick($event)">
+  <button #closeBtn type="button" class="close-btn" aria-label="Close" (click)="close()">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2 2l12 12M14 2 2 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  </button>
+
+  <article
+    #panel
+    class="panel"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'detail-title-' + item.slug"
+  >
+    <header class="panel-head">
+      <div>
+        <h2 class="panel-title" [id]="'detail-title-' + item.slug">{{ item.title }}</h2>
+        <p class="panel-subtitle" *ngIf="item.subtitle">{{ item.subtitle }}</p>
+      </div>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="action"
+          [class.on]="bookmarked"
+          [attr.aria-pressed]="bookmarked"
+          [attr.aria-label]="bookmarked ? 'Remove bookmark' : 'Bookmark'"
+          [title]="bookmarked ? 'Remove bookmark' : 'Bookmark'"
+          (click)="toggleBookmark()"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 2.75h10a.75.75 0 0 1 .75.75v14.2L10 14.1l-5.75 3.6V3.5A.75.75 0 0 1 5 2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button type="button" class="action" aria-label="Share" title="Share" (click)="share()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="15" cy="4.5" r="2.25" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="5" cy="10" r="2.25" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="15" cy="15.5" r="2.25" stroke="currentColor" stroke-width="1.5" />
+            <path d="m7 8.9 6-3.3M7 11.1l6 3.3" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+
+        <a
+          class="action"
+          [href]="item.url || shareUrl()"
+          target="_blank"
+          rel="noopener"
+          aria-label="Open in new tab"
+          title="Open in new tab"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17h11a1.5 1.5 0 0 0 1.5-1.5V11M12 3h5v5M17 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="detail-banner">
+      <img [src]="item.banner || item.image" [alt]="item.title" />
+    </div>
+
+    <section class="block" *ngFor="let s of item.sections; let i = index" [style.--d]="i">
+      <h3>{{ s.heading }}</h3>
+      <p>{{ s.body }}</p>
+    </section>
+
+    <section class="block block--soon" *ngIf="!item.sections.length">
+      <h3>Coming soon</h3>
+      <p>The full write-up for this topic is being prepared and will be published here shortly.</p>
+    </section>
+  </article>
+
+  <div class="toast" role="status" aria-live="polite" [class.show]="toast">{{ toast }}</div>
+</div>
