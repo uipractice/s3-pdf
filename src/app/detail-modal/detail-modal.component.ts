@@ -49,6 +49,8 @@ export class DetailModalComponent implements AfterViewInit, OnDestroy {
   closing = false;
   bookmarked = false;
   toast = '';
+  /** True once the body has scrolled, so the pinned header shows a divider shadow. */
+  scrolled = false;
 
   private cdr = inject(ChangeDetectorRef);
   private previouslyFocused: HTMLElement | null = null;
@@ -116,6 +118,14 @@ export class DetailModalComponent implements AfterViewInit, OnDestroy {
     } else if (!e.shiftKey && document.activeElement === last) {
       e.preventDefault();
       first.focus();
+    }
+  }
+
+  onBodyScroll(event: Event): void {
+    const scrolled = (event.target as HTMLElement).scrollTop > 4;
+    if (scrolled !== this.scrolled) {
+      this.scrolled = scrolled;
+      this.cdr.markForCheck();
     }
   }
 

@@ -3,10 +3,11 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  padding: 178px 80px 80px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(40px, 16vh, 178px) 80px 40px;
   background: rgba(0, 0, 0, 0.75);
   animation: fade-in 0.25s ease both;
 }
@@ -15,11 +16,15 @@
   animation: fade-out 0.22s ease both;
 }
 
+/* The panel is a column: pinned header on top, scrolling body below */
 .panel {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   max-width: 1280px;
-  margin: 0 auto;
-  padding: 40px 60px 48px;
+  max-height: 100%;
+  overflow: hidden;
   background: var(--surface-alt, #f8f8f8);
   color: var(--ink, #181818);
   text-align: left;
@@ -31,33 +36,21 @@
   animation: panel-out 0.22s ease both;
 }
 
-.close-btn {
-  position: fixed;
-  top: 184px;
-  right: 20px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.25s ease;
+.close-btn svg {
+  transition: transform 0.25s ease;
 }
 
-.close-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  transform: rotate(90deg);
+@media (hover: hover) {
+  .close-btn:hover svg {
+    transform: rotate(90deg);
+  }
 }
 
-.close-btn:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+.divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 -6px;
+  background: var(--line, #d8d8d8);
 }
 
 .action:focus-visible {
@@ -67,11 +60,30 @@
 
 /* ---------- Header ---------- */
 .panel-head {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 20px;
+  padding: 40px 60px 20px;
+  background: var(--surface-alt, #f8f8f8);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Divider shadow appears once content scrolls beneath the header */
+.panel-head.scrolled {
+  box-shadow: 0 1px 0 var(--line, #d8d8d8), 0 6px 12px -6px rgba(0, 0, 0, 0.12);
+}
+
+.panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0 60px 48px;
 }
 
 .panel-title {
@@ -92,6 +104,7 @@
 .actions {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 20px; /* 20px gap + 2 x 10px button padding = 40px between icons, as in Figma */
   margin: 4px -10px 0 0;
 }
@@ -231,45 +244,54 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .backdrop {
-    padding: 88px 24px 40px;
+    padding: 40px 24px;
   }
-  /* The panel can scroll under the button here, so give it its own dark background */
-  .close-btn {
-    top: 28px;
-    right: 16px;
-    border-radius: 50%;
-    background: rgba(24, 24, 24, 0.72);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+  .panel-head {
+    padding: 32px 40px 16px;
   }
-  .close-btn:hover {
-    background: rgba(24, 24, 24, 0.9);
+  .panel-body {
+    padding: 0 40px 40px;
   }
 }
 
+/* Phones: full-screen sheet, title on the left and actions + close on the right */
 @media (max-width: 640px) {
   .backdrop {
-    padding: 72px 0 0;
-  }
-  .close-btn {
-    top: 14px;
-    right: 12px;
+    padding: 0;
   }
   .panel {
-    min-height: 100%;
-    padding: 28px 20px 40px;
+    height: 100%;
+    max-height: none;
   }
   .panel-head {
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px 20px;
+  }
+  .panel-head > div:first-child {
+    flex: 1 1 0;
+    min-width: 0;
   }
   .actions {
-    margin: 0 0 0 -10px;
+    gap: 4px;
+    margin: 0;
   }
-  .panel-title,
+  .divider {
+    margin: 0 2px;
+  }
+  .panel-title {
+    font-size: 18px;
+  }
+  .panel-subtitle {
+    margin-top: 4px;
+    font-size: 14px;
+  }
   .block h3 {
     font-size: 20px;
+  }
+  .panel-body {
+    padding: 4px 20px calc(40px + env(safe-area-inset-bottom, 0px));
   }
   .detail-banner {
     aspect-ratio: 16 / 9;
@@ -286,7 +308,7 @@
   .block {
     animation: none !important;
   }
-  .close-btn:hover {
+  .close-btn:hover svg {
     transform: none;
   }
 }
