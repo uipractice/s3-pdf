@@ -1,0 +1,310 @@
+:host {
+  display: block;
+}
+
+/* ---------- Section heading + arrows ---------- */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-70);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.carousel-nav {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.carousel-arrow:active {
+  transform: scale(0.92);
+}
+
+.carousel-arrow {
+  position: relative;
+}
+
+.carousel-arrow::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.carousel-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.carousel-arrow.swiper-button-disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--line);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Swiper adds this when every slide already fits on screen */
+.carousel-arrow.swiper-button-lock {
+  display: none;
+}
+
+/* ---------- Slider ---------- */
+.swiper {
+  overflow: hidden;
+}
+
+.swiper-slide {
+  height: auto;
+}
+
+/* ---------- Card ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--ink);
+  text-decoration: none;
+  outline: none;
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 315 / 200;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d9d9d9;
+  box-shadow: inset 0 0 0 1px #efefef;
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card-cta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 12px));
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
+}
+
+.card-cta svg {
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover .card-media img {
+    transform: scale(1.06);
+  }
+  .card:hover .card-overlay {
+    opacity: 1;
+  }
+  .card:hover .card-cta {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  .card:hover .card-cta svg {
+    transform: translateX(3px);
+  }
+  .carousel-arrow:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+
+.card:focus-visible .card-media img {
+  transform: scale(1.06);
+}
+
+.card:focus-visible .card-overlay {
+  opacity: 1;
+}
+
+.card:focus-visible .card-cta {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* Touch screens: a quick press feedback instead of hover */
+@media (hover: none) {
+  .card {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card:active .card-media img {
+    transform: scale(0.98);
+    transition-duration: 0.15s;
+  }
+}
+
+.card:focus-visible .card-media {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 20px 8px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+}
+
+.card-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.card-subtitle {
+  font-weight: 400;
+  color: var(--ink-70);
+}
+
+/* Cards that have no link yet */
+.card--soon {
+  cursor: default;
+}
+
+.card--soon .card-cta {
+  color: var(--ink-70);
+}
+
+/* Section with no cards yet */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 200px;
+  padding: 32px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink-70);
+  text-align: center;
+}
+
+.empty-state svg {
+  margin-bottom: 6px;
+  color: var(--ink);
+  opacity: 0.5;
+}
+
+.empty-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.empty-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- Reveal on scroll (class added by the page) ---------- */
+:host-context(.reveal) .swiper-slide {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), 5) * 80ms);
+}
+
+:host-context(.reveal.in-view) .swiper-slide {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .section-head {
+    margin-bottom: 24px;
+    align-items: center;
+  }
+  .card-text {
+    padding-right: 8px;
+  }
+  .section-title {
+    font-size: 20px;
+  }
+  .section-eyebrow {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-media img,
+  .card-overlay,
+  .card-cta,
+  .carousel-arrow,
+  :host-context(.reveal) .swiper-slide {
+    transition: none !important;
+  }
+  :host-context(.reveal) .swiper-slide {
+    opacity: 1;
+    transform: none;
+  }
+}
